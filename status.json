@@ -18,17 +18,17 @@
       "first_failure_at": null,
       "last_ok_post_time": "2026-11-29T12:31:02+03:00"
     },
+    "iraqsm": {
+      "ok": true,
+      "last_error_class": null,
+      "first_failure_at": null,
+      "last_ok_post_time": "2026-11-29T14:46:36+03:00"
+    },
     "tg_dollariraqi": {
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
       "last_ok_post_time": "2026-11-29T11:55:33+03:00"
-    },
-    "iraqsm": {
-      "ok": true,
-      "last_error_class": null,
-      "first_failure_at": null,
-      "last_ok_post_time": "2026-11-29T14:37:19+03:00"
     }
   },
   "primary_ok": true,
