@@ -28,7 +28,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-11-29T13:35:22+03:00"
+      "last_ok_post_time": "2026-11-29T13:41:26+03:00"
     }
   },
   "primary_ok": true,
@@ -37,7 +37,7 @@
   "parser_drift": {
     "active": false,
     "since": null,
-    "ok_kifah_rows": 5,
+    "ok_kifah_rows": 4,
     "rate_looking": true,
     "http_ok": true
   },
