@@ -4,7 +4,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-01T08:00:14+03:00"
+      "last_ok_post_time": "2026-12-01T08:30:15+03:00"
     },
     "info4iq": {
       "ok": true,
@@ -28,7 +28,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-01T11:26:18+03:00"
+      "last_ok_post_time": "2026-12-01T11:27:20+03:00"
     }
   },
   "primary_ok": true,
