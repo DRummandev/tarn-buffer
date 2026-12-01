@@ -31,7 +31,7 @@
       "last_ok_post_time": "2026-12-01T14:57:30+03:00"
     }
   },
-  "primary_ok": true,
+  "primary_ok": false,
   "selector_has_candidate": true,
   "selector_no_candidate_since": null,
   "parser_drift": {
