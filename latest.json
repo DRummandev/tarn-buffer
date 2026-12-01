@@ -2,50 +2,54 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-01T10:22:40.029875+03:00",
-  "generated_at": "2026-12-01T10:22:40.029875+03:00",
-  "last_scrape_at": "2026-12-01T10:22:40.029875+03:00",
+  "fetchedAt": "2026-12-01T10:27:41.564822+03:00",
+  "generated_at": "2026-12-01T10:27:41.564822+03:00",
+  "last_scrape_at": "2026-12-01T10:27:41.564822+03:00",
   "unit": "IQD_per_100_USD",
-  "value": 167100.0,
+  "value": 167200.0,
   "bid": null,
   "ask": null,
   "market": "kifah",
-  "source": "tg_dollariraqi",
-  "source_post_id": "dollariraqi/6617",
-  "source_post_url": "https://t.me/dollariraqi/6617",
-  "posted_at": "2026-11-30T11:55:02+03:00",
+  "source": "iraqsm",
+  "source_post_id": null,
+  "source_post_url": null,
+  "posted_at": "2026-12-01T10:26:32+03:00",
   "stale": false,
   "stale_since": null,
   "held_reason": "source_failover",
   "warnings": [
-    "failover_because:tg_kifah=stale"
+    "failover_because:tg_kifah=stale",
+    "failover_because:tg_dollariraqi=stale",
+    "failover_because:info4iq=stale"
   ],
   "latest": {
-    "source": "tg_dollariraqi",
-    "sourceLabel": "الدولار العراقي",
-    "market": "بغداد",
-    "buy": 167.1,
-    "sell": 167.1,
-    "price": 167.1,
-    "perDollar": 1671.0,
-    "per100": 167100.0,
-    "display": "167.1",
-    "displayPer100": "167,100",
-    "updatedAt": "2026-11-30T11:55:02+03:00",
-    "value": 167100.0,
+    "source": "iraqsm",
+    "sourceLabel": "IraqSM",
+    "market": "الموازي",
+    "buy": 167.2,
+    "sell": 167.2,
+    "price": 167.2,
+    "perDollar": 1672.0,
+    "per100": 167200.0,
+    "display": "167.2",
+    "displayPer100": "167,200",
+    "updatedAt": "2026-12-01T10:26:32+03:00",
+    "value": 167200.0,
     "bid": null,
     "ask": null,
-    "posted_at": "2026-11-30T11:55:02+03:00",
-    "post_id": "dollariraqi/6617",
-    "post_url": "https://t.me/dollariraqi/6617",
+    "posted_at": "2026-12-01T10:26:32+03:00",
+    "post_id": "",
+    "post_url": "",
     "stale": false,
     "stale_since": null,
     "fetch_ok": true,
     "error_class": null,
     "warnings": [
-      "failover_because:tg_kifah=stale"
+      "failover_because:tg_kifah=stale",
+      "failover_because:tg_dollariraqi=stale",
+      "failover_because:info4iq=stale"
     ],
-    "credit": null
+    "credit": "Data: IQWealth (iraqsm.com)"
   },
   "sources": {
     "tg_kifah": {
@@ -91,8 +95,8 @@
       "posted_at": "2026-11-30T11:55:02+03:00",
       "post_id": "dollariraqi/6617",
       "post_url": "https://t.me/dollariraqi/6617",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -134,11 +138,11 @@
       "per100": 167200.0,
       "display": "167.2",
       "displayPer100": "167,200",
-      "updatedAt": "2026-12-01T10:22:02+03:00",
+      "updatedAt": "2026-12-01T10:26:32+03:00",
       "value": 167200.0,
       "bid": null,
       "ask": null,
-      "posted_at": "2026-12-01T10:22:02+03:00",
+      "posted_at": "2026-12-01T10:26:32+03:00",
       "post_id": "",
       "post_url": "",
       "stale": false,
@@ -194,8 +198,8 @@
       "tg_dollariraqi": {
         "value": 167100.0,
         "posted_at": "2026-11-30T11:55:02+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 167000.0,
@@ -205,7 +209,7 @@
       },
       "iraqsm": {
         "value": 167200.0,
-        "posted_at": "2026-12-01T10:22:02+03:00",
+        "posted_at": "2026-12-01T10:26:32+03:00",
         "valid": true,
         "why_not": null
       }
@@ -261,8 +265,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "duhok",
@@ -275,8 +279,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "basra",
@@ -289,8 +293,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "najaf",
@@ -303,8 +307,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "karbala",
@@ -317,8 +321,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "kirkuk",
@@ -331,8 +335,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "mosul",
@@ -345,8 +349,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     },
     {
       "key": "shops_baghdad",
@@ -359,8 +363,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-11-30T11:55:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-11-30T11:55:02+03:00"
     }
   ]
 }
