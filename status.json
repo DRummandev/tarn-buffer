@@ -22,12 +22,12 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-02T11:27:23+03:00"
+      "last_ok_post_time": "2026-12-02T11:39:48+03:00"
     },
     "info4iq": {
-      "ok": true,
-      "last_error_class": null,
-      "first_failure_at": null,
+      "ok": false,
+      "last_error_class": "timeout",
+      "first_failure_at": "2026-12-02T11:42:40.907317+03:00",
       "last_ok_post_time": "2026-12-01T13:06:10+03:00"
     }
   },
