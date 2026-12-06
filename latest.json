@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-06T14:27:39.748884+03:00",
-  "generated_at": "2026-12-06T14:27:39.748884+03:00",
-  "last_scrape_at": "2026-12-06T14:27:39.748884+03:00",
+  "fetchedAt": "2026-12-06T15:17:46.561477+03:00",
+  "generated_at": "2026-12-06T15:17:46.561477+03:00",
+  "last_scrape_at": "2026-12-06T15:17:46.561477+03:00",
   "unit": "IQD_per_100_USD",
   "value": 167850.0,
   "bid": null,
@@ -87,8 +87,8 @@
       "posted_at": "2026-12-06T11:15:41+03:00",
       "post_id": "dollariraqi/6625",
       "post_url": "https://t.me/dollariraqi/6625",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -192,8 +192,8 @@
       "tg_dollariraqi": {
         "value": 167600.0,
         "posted_at": "2026-12-06T11:15:41+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 167675.0,
@@ -273,8 +273,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     },
     {
       "key": "basra",
@@ -301,8 +301,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     },
     {
       "key": "karbala",
@@ -315,8 +315,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     },
     {
       "key": "kirkuk",
@@ -329,8 +329,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     },
     {
       "key": "mosul",
@@ -343,8 +343,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     },
     {
       "key": "shops_baghdad",
@@ -357,8 +357,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-06T11:15:41+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-06T11:15:41+03:00"
     }
   ]
 }
