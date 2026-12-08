@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-08T13:32:41.611542+03:00",
-  "generated_at": "2026-12-08T13:32:41.611542+03:00",
-  "last_scrape_at": "2026-12-08T13:32:41.611542+03:00",
+  "fetchedAt": "2026-12-08T14:02:50.178561+03:00",
+  "generated_at": "2026-12-08T14:02:50.178561+03:00",
+  "last_scrape_at": "2026-12-08T14:02:50.178561+03:00",
   "unit": "IQD_per_100_USD",
   "value": 167600.0,
   "bid": null,
@@ -87,8 +87,8 @@
       "posted_at": "2026-12-07T15:57:02+03:00",
       "post_id": "dollariraqi/6627",
       "post_url": "https://t.me/dollariraqi/6627",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -112,8 +112,8 @@
       "posted_at": "2026-12-08T09:06:12+03:00",
       "post_id": "49888",
       "post_url": "",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-08T09:06:12+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -155,11 +155,11 @@
       "per100": 167600.0,
       "display": "167.6",
       "displayPer100": "167,600",
-      "updatedAt": "2026-12-08T10:30:10+03:00",
+      "updatedAt": "2026-12-08T11:00:05+03:00",
       "value": 167600.0,
       "bid": null,
       "ask": null,
-      "posted_at": "2026-12-08T10:30:10+03:00",
+      "posted_at": "2026-12-08T11:00:05+03:00",
       "post_id": "",
       "post_url": "",
       "stale": false,
@@ -190,14 +190,14 @@
       "tg_dollariraqi": {
         "value": 167200.0,
         "posted_at": "2026-12-07T15:57:02+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 167500.0,
         "posted_at": "2026-12-08T09:06:12+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "iraqsm": {
         "value": null,
@@ -257,8 +257,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "duhok",
@@ -271,8 +271,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "basra",
@@ -299,8 +299,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "karbala",
@@ -313,8 +313,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "kirkuk",
@@ -327,8 +327,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "mosul",
@@ -341,8 +341,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     },
     {
       "key": "shops_baghdad",
@@ -355,8 +355,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-07T15:57:02+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-07T15:57:02+03:00"
     }
   ]
 }
