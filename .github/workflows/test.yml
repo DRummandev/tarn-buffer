@@ -2,7 +2,11 @@ name: test
 
 on:
   push:
+    paths-ignore:
+      - 'iraqtele/**'
   pull_request:
+    paths-ignore:
+      - 'iraqtele/**'
   workflow_dispatch:
 
 permissions:

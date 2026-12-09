@@ -2,6 +2,8 @@ name: replay
 
 on:
   push:
+    paths-ignore:
+      - 'iraqtele/**'
   workflow_dispatch:
 
 permissions:
