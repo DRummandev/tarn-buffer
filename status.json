@@ -16,7 +16,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-08T12:30:31+03:00"
+      "last_ok_post_time": "2026-12-09T11:21:11+03:00"
     },
     "tg_dollariraqi": {
       "ok": true,
@@ -31,7 +31,7 @@
       "last_ok_post_time": "2026-12-02T19:53:11+03:00"
     }
   },
-  "primary_ok": false,
+  "primary_ok": true,
   "selector_has_candidate": true,
   "selector_no_candidate_since": null,
   "parser_drift": {
