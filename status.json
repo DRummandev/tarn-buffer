@@ -32,8 +32,8 @@
     }
   },
   "primary_ok": false,
-  "selector_has_candidate": true,
-  "selector_no_candidate_since": null,
+  "selector_has_candidate": false,
+  "selector_no_candidate_since": "2026-12-09T15:27:48.246969+03:00",
   "parser_drift": {
     "active": false,
     "since": null,
