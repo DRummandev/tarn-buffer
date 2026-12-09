@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "note": "Hub content lives here (separate from app code). Remote publish to tarn-buffer/iraqtele/hub/layout.json. Bundled APK demo is assets/iraqtele_hub_demo.json (DivKit card).",
+  "templates": {},
+  "card": {
+    "log_id": "iraqtele_hub_content",
+    "states": [
+      {
+        "state_id": 0,
+        "div": {
+          "type": "container",
+          "orientation": "vertical",
+          "paddings": { "left": 16, "right": 16, "top": 12, "bottom": 24 },
+          "items": [
+            {
+              "type": "text",
+              "text": "مكتبتي — محتوى hub-content",
+              "font_size": 22,
+              "font_weight": "bold",
+              "text_color": "#106E62"
+            },
+            {
+              "type": "text",
+              "text": "انشر هذا الملف إلى tarn-buffer ليصل للتطبيق عن بُعد",
+              "font_size": 13,
+              "text_color": "#5A6B68",
+              "margins": { "top": 8, "bottom": 12 }
+            },
+            {
+              "type": "text",
+              "text": "toast تجريبي",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "actions": [{ "log_id": "toast", "url": "iraqtele://toast?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%20hub-content" }]
+            },
+            {
+              "type": "text",
+              "text": "فتح الرئيسية",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "margins": { "top": 12 },
+              "actions": [{ "log_id": "home", "url": "iraqtele://open_tab?tab=home" }]
+            },
+            {
+              "type": "text",
+              "text": "إنشاء مجلد مرحلتي",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "margins": { "top": 12 },
+              "actions": [{ "log_id": "folder", "url": "iraqtele://create_folder?name=%D9%85%D8%B1%D8%AD%D9%84%D8%AA%D9%8A" }]
+            },
+            {
+              "type": "text",
+              "text": "تنزيل ملف تجريبي",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "margins": { "top": 12 },
+              "actions": [{ "log_id": "dl", "url": "iraqtele://download_file?name=layout.json&url=https%3A%2F%2Fraw.githubusercontent.com%2FDRummandev%2Ftarn-buffer%2Fmain%2Firaqtele%2Fhub%2Flayout.json" }]
+            },
+            {
+              "type": "text",
+              "text": "طلب إذن الكاميرا",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "margins": { "top": 12 },
+              "actions": [{ "log_id": "perm", "url": "iraqtele://request_permission?permission=camera" }]
+            },
+            {
+              "type": "text",
+              "text": "نافذة منبثقة",
+              "font_size": 16,
+              "text_color": "#1A73E8",
+              "margins": { "top": 12 },
+              "actions": [{ "log_id": "popup", "url": "iraqtele://open_popup?json=%7B%22card%22%3A%7B%22log_id%22%3A%22p%22%2C%22states%22%3A%5B%7B%22state_id%22%3A0%2C%22div%22%3A%7B%22type%22%3A%22text%22%2C%22text%22%3A%22Popup%22%2C%22font_size%22%3A18%7D%7D%5D%7D%7D" }]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
