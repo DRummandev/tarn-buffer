@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-10T15:02:41.058829+03:00",
-  "generated_at": "2026-12-10T15:02:41.058829+03:00",
-  "last_scrape_at": "2026-12-10T15:02:41.058829+03:00",
+  "fetchedAt": "2026-12-10T15:07:41.503236+03:00",
+  "generated_at": "2026-12-10T15:07:41.503236+03:00",
+  "last_scrape_at": "2026-12-10T15:07:41.503236+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168100.0,
   "bid": 168100.0,
@@ -14,13 +14,10 @@
   "source_post_id": "49897",
   "source_post_url": null,
   "posted_at": "2026-12-10T11:06:12+03:00",
-  "stale": false,
-  "stale_since": null,
-  "held_reason": "source_failover",
-  "warnings": [
-    "failover_because:tg_kifah=stale",
-    "failover_because:tg_dollariraqi=stale"
-  ],
+  "stale": true,
+  "stale_since": "2026-12-10T11:06:12+03:00",
+  "held_reason": "all_stale",
+  "warnings": [],
   "latest": {
     "source": "info4iq",
     "sourceLabel": "Info4IQ",
@@ -39,14 +36,11 @@
     "posted_at": "2026-12-10T11:06:12+03:00",
     "post_id": "49897",
     "post_url": "",
-    "stale": false,
-    "stale_since": null,
+    "stale": true,
+    "stale_since": "2026-12-10T11:06:12+03:00",
     "fetch_ok": true,
     "error_class": null,
-    "warnings": [
-      "failover_because:tg_kifah=stale",
-      "failover_because:tg_dollariraqi=stale"
-    ],
+    "warnings": [],
     "credit": null
   },
   "sources": {
@@ -118,8 +112,8 @@
       "posted_at": "2026-12-10T11:06:12+03:00",
       "post_id": "49897",
       "post_url": "",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-10T11:06:12+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -179,7 +173,7 @@
     }
   },
   "selector": {
-    "mode": "failover",
+    "mode": "hold",
     "order": [
       "tg_kifah",
       "tg_dollariraqi",
@@ -202,8 +196,8 @@
       "info4iq": {
         "value": 168100.0,
         "posted_at": "2026-12-10T11:06:12+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "iraqsm": {
         "value": null,
