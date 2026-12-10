@@ -37,7 +37,7 @@
   "parser_drift": {
     "active": false,
     "since": null,
-    "ok_kifah_rows": 2,
+    "ok_kifah_rows": 1,
     "rate_looking": true,
     "http_ok": true
   },
