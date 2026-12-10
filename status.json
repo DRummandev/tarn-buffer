@@ -10,7 +10,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-10T09:06:14+03:00"
+      "last_ok_post_time": "2026-12-10T11:06:12+03:00"
     },
     "tg_kifah": {
       "ok": true,
@@ -32,8 +32,8 @@
     }
   },
   "primary_ok": false,
-  "selector_has_candidate": false,
-  "selector_no_candidate_since": "2026-12-10T14:02:41.811638+03:00",
+  "selector_has_candidate": true,
+  "selector_no_candidate_since": null,
   "parser_drift": {
     "active": false,
     "since": null,
