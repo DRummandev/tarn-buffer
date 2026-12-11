@@ -10,26 +10,31 @@ Ultra-clean JSON array only:
 [{"host":"example.com","port":443,"secret":"ee…"}]
 ```
 
-No tags, users, passwords, or latency fields. Prefer `ee` (Fake-TLS) secrets. Keep ~250–300 fastest live proxies (RTT ≤ 1500 ms).
+No tags, users, passwords, or latency fields. Prefer `ee` (Fake-TLS) secrets. Keep ~250–300 fastest live proxies (verified RTT ≤ 1500 ms).
 
-## Live URL (orphan branch)
+## Pipeline
 
-Force-pushed single-commit branch `iraqtele-proxies`:
+1. Reload active list from orphan branch `iraqtele-proxies` (merge + dedupe).
+2. Scrape public raw lists + `t.me/s/…` channel previews (`sources.txt`).
+3. Concurrent probe: **Fake-TLS HMAC** for `ee`, **MTProxy AES init** for `dd` (not TCP-only).
+4. Cap 250–300; publish via 1-commit force-push to `iraqtele-proxies`.
+
+## Live URL
 
 - `https://raw.githubusercontent.com/DRummandev/tarn-buffer/iraqtele-proxies/proxies.json`
 - `https://cdn.jsdelivr.net/gh/DRummandev/tarn-buffer@iraqtele-proxies/proxies.json`
 
-Point Firebase RC `iraqtele_proxy_list_url` at one of these (allowlisted hosts).
+Point Firebase RC `iraqtele_proxy_list_url` at one of these.
 
 ## Local run
 
 ```bash
-python3 iraqtele/proxy/collect.py --out /tmp/proxies.json
-python3 iraqtele/proxy/collect.py --out /tmp/proxies.json --limit 50 --workers 64
+pip install 'cryptography>=42,<47'   # needed for dd handshake
+python3 iraqtele/proxy/collect.py --out /tmp/proxies.json --limit 20
 ```
 
-Sources are public raw lists (see `sources.txt`). Secrets are scraped, never invented.
+Secrets are scraped, never invented.
 
 ## CI
 
-`.github/workflows/iraqtele-proxy-collector.yml` — cron every 15 minutes + `workflow_dispatch`. Publishes via orphan-branch force-push.
+`.github/workflows/iraqtele-proxy-collector.yml` — every 15 minutes + `workflow_dispatch`; `cancel-in-progress: false`.

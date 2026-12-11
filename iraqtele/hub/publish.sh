@@ -22,8 +22,20 @@ import json, sys
 path = sys.argv[1]
 with open(path, encoding="utf-8") as f:
     data = json.load(f)
-if not isinstance(data, dict) or not ("card" in data or "iraqtele_cards" in data):
-    raise SystemExit(f"{path}: need top-level 'card' or 'iraqtele_cards'")
+if not isinstance(data, dict):
+    raise SystemExit(f"{path}: top-level object required")
+ok = False
+if "card" in data or "iraqtele_cards" in data:
+    ok = True
+screens = data.get("screens")
+if isinstance(screens, dict) and screens:
+    ok = True
+elif isinstance(screens, list) and screens:
+    ok = True
+if not ok:
+    raise SystemExit(
+        f"{path}: need top-level 'card', 'iraqtele_cards', or non-empty 'screens'"
+    )
 PY
 
 VER="$(python3 -c "import json; print(int(json.load(open('$VERSION_FILE'))['version']))")"
@@ -56,5 +68,5 @@ Hub publish ready
     ${RAW}
     ${CDN}
 
-Set both RC keys, then cold-start or send FCM hub_update.
+Set both RC keys, then cold-start the app (or bump version again after the next layout edit).
 EOF

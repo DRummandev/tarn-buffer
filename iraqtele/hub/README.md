@@ -1,12 +1,12 @@
 # IRAQTELE hub content
 
-Remote DivKit layout for مكتبتي. App loads via Firebase Remote Config only (commit-pinned URL + version bump). No hard-coded URL in the APK.
+Remote DivKit / multi-screen layout for مكتبتي. App loads via Firebase Remote Config only (commit-pinned URL + version bump). No hard-coded URL in the APK.
 
 ## Files
 
 | File | Role |
 | --- | --- |
-| `layout.json` | DivKit card JSON (`card` / `iraqtele_cards`) |
+| `layout.json` | Hub JSON — `card`, `iraqtele_cards`, and/or multi-screen `screens` |
 | `version.json` | Monotonic `{ "version": N }` — bump on every publish |
 | `publish.sh` | Validate, bump version, commit/push, print RC values |
 
@@ -15,7 +15,7 @@ Remote DivKit layout for مكتبتي. App loads via Firebase Remote Config only
 From repo root (or this directory):
 
 ```bash
-./iraqtele/hub/publish.sh          # bump + commit + push main
+./iraqtele/hub/publish.sh          # bump + commit + push
 ./iraqtele/hub/publish.sh --dry-run  # print URLs only, no git write
 ```
 

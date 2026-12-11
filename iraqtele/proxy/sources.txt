@@ -1,7 +1,16 @@
 # Public MTProto list mirrors (one URL per line). Collector scrapes; never invents secrets.
+# Active list is also merged from the iraqtele-proxies orphan branch at runtime.
 https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt
 https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt
 https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt
 https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt
 https://raw.githubusercontent.com/Grim1313/mtproto-for-telegram/refs/heads/master/all_proxies.txt
 https://raw.githubusercontent.com/Argh94/Proxy-List/refs/heads/main/MTProto.txt
+# Public Telegram channel previews (t.me/s/…)
+https://t.me/s/ProxyMTProto
+https://t.me/s/HiProxy
+https://t.me/s/ProxyTelegram
+https://t.me/s/ProxyCollector
+https://t.me/s/MTProto_proxy
+https://t.me/s/mtpproxy
+https://t.me/s/mtpro_xyz
