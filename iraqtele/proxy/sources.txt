@@ -1,0 +1,7 @@
+# Public MTProto list mirrors (one URL per line). Collector scrapes; never invents secrets.
+https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt
+https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt
+https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/proxy_all_mtproto.txt
+https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt
+https://raw.githubusercontent.com/Grim1313/mtproto-for-telegram/refs/heads/master/all_proxies.txt
+https://raw.githubusercontent.com/Argh94/Proxy-List/refs/heads/main/MTProto.txt
