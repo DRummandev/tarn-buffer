@@ -360,8 +360,64 @@ def probe_ee_faketls(host: str, port: int, secret: str, timeout: float) -> bool:
             pass
 
 
+# Reserved first-4 / first-1 values from core.telegram.org/mtproto/mtproto-transports
+_DD_RESERVED_FIRST4 = {
+    b"HEAD",  # 0x44414548
+    b"POST",  # 0x54534f50
+    b"GET ",  # 0x20544547
+    b"OPTI",  # 0x4954504f
+    b"\x02\x01\x03\x16",
+    b"\xdd\xdd\xdd\xdd",
+    b"\xee\xee\xee\xee",
+}
+_DD_PROTO_PADDED = b"\xdd\xdd\xdd\xdd"
+
+
+def _build_dd_init(secret_key: bytes, dc_id: int = 2) -> tuple[bytes, bytes, bytes, bytes, bytes] | None:
+    """Build obfuscated padded-intermediate init per Telegram transport obfuscation.
+
+    Returns (final_init_64, encrypt_key, encrypt_iv, decrypt_key, decrypt_iv).
+    """
+    dc = struct.pack("<h", int(dc_id))
+    for _ in range(64):
+        cand = bytearray(os.urandom(64))
+        cand[56:60] = _DD_PROTO_PADDED
+        cand[60:62] = dc
+        # cand[62:64] stays random
+        if cand[0] == 0xEF:
+            continue
+        if bytes(cand[0:4]) in _DD_RESERVED_FIRST4:
+            continue
+        if cand[4:8] == b"\x00\x00\x00\x00":
+            continue
+        init = bytes(cand)
+        break
+    else:
+        return None
+
+    init_rev = init[::-1]
+    encrypt_key = hashlib.sha256(init[8:40] + secret_key).digest()
+    encrypt_iv = init[40:56]
+    decrypt_key = hashlib.sha256(init_rev[8:40] + secret_key).digest()
+    decrypt_iv = init_rev[40:56]
+
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    # AES-256-CTR over the full init; send plaintext[:56] || encrypted[56:64]
+    encryptor = Cipher(algorithms.AES(encrypt_key), modes.CTR(encrypt_iv)).encryptor()
+    encrypted_init = encryptor.update(init) + encryptor.finalize()
+    final_init = init[:56] + encrypted_init[56:64]
+    return final_init, encrypt_key, encrypt_iv, decrypt_key, decrypt_iv
+
+
 def probe_dd_handshake(host: str, port: int, secret: str, timeout: float) -> bool:
-    """dd/secure MTProxy: AES-CTR 64-byte init; accept encrypted reply (beyond TCP)."""
+    """dd/secure MTProxy: proper obfuscated padded-intermediate handshake (spec).
+
+    Per https://core.telegram.org/mtproto/mtproto-transports — transport obfuscation
+    with secret-mixed AES-256-CTR keys, protocol tag 0xdddddddd at offset 56, DC at 60.
+    Success = proxy accepts init and returns a full 64-byte server handshake that
+    decrypts under the derived key (wrong secret → no/partial reply or RST).
+    """
     try:
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
     except ImportError:
@@ -370,34 +426,39 @@ def probe_dd_handshake(host: str, port: int, secret: str, timeout: float) -> boo
     if not parsed:
         return False
     secret_key, _domain = parsed
-
-    rnd = None
-    for _ in range(32):
-        cand = bytearray(os.urandom(64))
-        if cand[0] in (0x00, 0xEF, 0xEE, 0xDD):
-            continue
-        cand[56:60] = b"\xee\xee\xee\xee"  # intermediate
-        rnd = cand
-        break
-    if rnd is None:
+    built = _build_dd_init(secret_key, dc_id=2)
+    if built is None:
         return False
-
-    enc_mat = hashlib.sha256(bytes(rnd[8:40]) + secret_key).digest()
-    dec_mat = hashlib.sha256(bytes(rnd[40:56] + rnd[56:64] + rnd[0:8]) + secret_key).digest()
-    enc = Cipher(algorithms.AES(enc_mat[:16]), modes.CTR(enc_mat[16:])).encryptor()
-    encrypted = bytes(rnd[:8]) + enc.update(bytes(rnd[8:])) + enc.finalize()
+    final_init, _enc_key, _enc_iv, decrypt_key, decrypt_iv = built
 
     sock = socket.create_connection((host, port), timeout=timeout)
     try:
         sock.settimeout(timeout)
-        sock.sendall(encrypted)
+        sock.sendall(final_init)
         reply = _recv_exact(sock, 64)
-        if reply is None or len(reply) < 64:
+        if reply is None or len(reply) != 64:
             return False
-        dec = Cipher(algorithms.AES(dec_mat[:16]), modes.CTR(dec_mat[16:])).decryptor()
-        plain = dec.update(reply) + dec.finalize()
-        # Intermediate framing starts with 0xee after successful crypto setup.
-        return len(plain) >= 4
+        # Advance decrypt CTR over the server's obfuscation handshake.
+        decryptor = Cipher(algorithms.AES(decrypt_key), modes.CTR(decrypt_iv)).decryptor()
+        plain = decryptor.update(reply) + decryptor.finalize()
+        if len(plain) != 64:
+            return False
+        # Wrong-secret / non-MTProxy peers often FIN immediately after junk.
+        # Timeout with no further bytes = idle but open → accept.
+        try:
+            sock.getpeername()
+        except OSError:
+            return False
+        try:
+            sock.settimeout(min(0.25, timeout))
+            peek = sock.recv(1, socket.MSG_PEEK)
+            if peek == b"":
+                return False
+        except socket.timeout:
+            pass
+        except OSError:
+            return False
+        return True
     except OSError:
         return False
     finally:

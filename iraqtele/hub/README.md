@@ -6,7 +6,7 @@ Remote DivKit / multi-screen layout for مكتبتي. App loads via Firebase Rem
 
 | File | Role |
 | --- | --- |
-| `layout.json` | Hub JSON — `card`, `iraqtele_cards`, and/or multi-screen `screens` |
+| `layout.json` | Hub JSON — `card`, `iraqtele_cards`, and/or multi-screen `screens` (object map, not array) |
 | `version.json` | Monotonic `{ "version": N }` — bump on every publish |
 | `publish.sh` | Validate, bump version, commit/push, print RC values |
 

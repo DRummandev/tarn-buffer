@@ -4,7 +4,7 @@ name: iraqtele proxy collector
 on:
   schedule:
     # Every 15 minutes (UTC).
-    - cron: "7/15 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       limit:
@@ -58,24 +58,68 @@ jobs:
             echo "- live_count: \`$COUNT\`"
             echo "- limit: \`$LIMIT\`"
             echo "- branch: \`iraqtele-proxies\` (orphan, force-push)"
-            echo "- verify: Fake-TLS HMAC (ee) / MTProxy AES init (dd); RTT ≤ 1500ms"
+            echo "- verify: Fake-TLS HMAC (ee) / MTProxy padded-intermediate obfuscation (dd); RTT ≤ 1500ms"
+            echo "- min_publish: \`5\` live (else keep previous proxies.json)"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish orphan branch iraqtele-proxies
         env:
           COUNT: ${{ steps.run.outputs.count }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
         run: |
           set -euo pipefail
+          if [ "${COUNT:-0}" -lt 5 ]; then
+            echo "refuse publish: live_count=${COUNT} < 5 — keeping previous iraqtele-proxies/proxies.json"
+            echo "- publish: **skipped** (live_count < 5)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
           WORK="/tmp/iraqtele-proxy-publish"
           rm -rf "$WORK"
           mkdir -p "$WORK"
           cp /tmp/iraqtele-proxy/proxies.json "$WORK/proxies.json"
-          cd "$WORK"
-          git init -q
-          git checkout -q -b iraqtele-proxies
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add proxies.json
-          git commit -q -m "iraqtele proxies: ${COUNT} live (≤1500ms, prefer ee)"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
-          git push -f origin iraqtele-proxies
+
+          # Previous list + meta from orphan branch (best-effort) for FCM throttle.
+          PREV="/tmp/iraqtele-proxy-prev"
+          rm -rf "$PREV"
+          mkdir -p "$PREV"
+          git clone --depth 1 --branch iraqtele-proxies \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" \
+            "$PREV" 2>/tmp/iraqtele-proxy-prev.err || true
+
+          PREP="$(python3 iraqtele/proxy/publish_orphan.py prepare)"
+          echo "$PREP"
+          SHOULD_FCM="$(printf '%s\n' "$PREP" | awk -F= '/^should_fcm=/{print $2}' | tail -n1)"
+          FCM_TS="$(printf '%s\n' "$PREP" | awk -F= '/^fcm_ts=/{print $2}' | tail -n1)"
+
+          publish_tree() {
+            local msg="$1"
+            cd "$WORK"
+            rm -rf .git
+            git init -q
+            git checkout -q -b iraqtele-proxies
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add proxies.json meta.json
+            git commit -q -m "$msg"
+            git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+            git push -f origin iraqtele-proxies
+          }
+
+          publish_tree "iraqtele proxies: ${COUNT} live (≤1500ms, prefer ee)"
+          echo "- publish: **ok** (\`${COUNT}\` live + meta.json)" >> "$GITHUB_STEP_SUMMARY"
+
+          # After successful publish: optional silent FCM (missing secret = skip, no fail).
+          if [ "${SHOULD_FCM:-0}" = "1" ]; then
+            NOTIFY_OUT="$(python3 iraqtele/proxy/publish_orphan.py notify --ts "${FCM_TS:-0}")"
+            echo "$NOTIFY_OUT"
+            SENT="$(printf '%s\n' "$NOTIFY_OUT" | awk -F= '/^fcm_sent=/{print $2}' | tail -n1)"
+            if [ "${SENT:-0}" = "1" ]; then
+              python3 iraqtele/proxy/publish_orphan.py record-fcm --ts "${FCM_TS:-0}"
+              publish_tree "iraqtele proxies meta: fcm ts=${FCM_TS}"
+            fi
+          else
+            echo "fcm: throttle skip (need ≥3h since last OR >30% set change)"
+            echo "- fcm: **skipped** (throttle)" >> "$GITHUB_STEP_SUMMARY"
+          fi

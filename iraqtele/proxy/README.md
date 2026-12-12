@@ -16,8 +16,10 @@ No tags, users, passwords, or latency fields. Prefer `ee` (Fake-TLS) secrets. Ke
 
 1. Reload active list from orphan branch `iraqtele-proxies` (merge + dedupe).
 2. Scrape public raw lists + `t.me/s/…` channel previews (`sources.txt`).
-3. Concurrent probe: **Fake-TLS HMAC** for `ee`, **MTProxy AES init** for `dd` (not TCP-only).
-4. Cap 250–300; publish via 1-commit force-push to `iraqtele-proxies`.
+3. Concurrent probe: **Fake-TLS HMAC** for `ee`, **MTProxy padded-intermediate obfuscation** for `dd` (AES-256-CTR per [MTProto transports](https://core.telegram.org/mtproto/mtproto-transports); not TCP-only).
+4. Cap 250–300; refuse publish if fewer than 5 live (keep previous `proxies.json`).
+5. Publish via 1-commit force-push to `iraqtele-proxies` (`proxies.json` + `meta.json`).
+6. Optional silent FCM (secret `FCM_SERVICE_ACCOUNT_JSON`): data-only HTTP v1 to topic `iraqtele_proxies` with `type=iraqtele_proxies_refresh` + `ts`. Throttle via `meta.json` — push only if at least 3h since last FCM or more than 30% set change. Missing secret = log skip, no fail.
 
 ## Live URL
 
@@ -29,7 +31,7 @@ Point Firebase RC `iraqtele_proxy_list_url` at one of these.
 ## Local run
 
 ```bash
-pip install 'cryptography>=42,<47'   # needed for dd handshake
+pip install 'cryptography>=42,<47'   # needed for dd handshake + FCM JWT
 python3 iraqtele/proxy/collect.py --out /tmp/proxies.json --limit 20
 ```
 
@@ -37,4 +39,4 @@ Secrets are scraped, never invented.
 
 ## CI
 
-`.github/workflows/iraqtele-proxy-collector.yml` — every 15 minutes + `workflow_dispatch`; `cancel-in-progress: false`.
+`.github/workflows/iraqtele-proxy-collector.yml` — cron `*/15 * * * *` + `workflow_dispatch`; `cancel-in-progress: false`. Publish step sets `GITHUB_TOKEN` in `env` (`set -u`).
