@@ -2,8 +2,9 @@
 """Scrape public MTProto proxies, probe concurrently, emit ultra-clean JSON.
 
 Output shape: [{"host": "...", "port": 443, "secret": "ee..."}, ...]
-Merges prior iraqtele-proxies list + scraped sources; prefer ee; drop dead/slow
-(> max_ms). Fake-TLS / MTProto handshake verify — never invents secrets.
+Merges prior iraqtele-proxies list + scraped sources; Fake-TLS ``ee`` only
+(drop ``dd`` — plain/init never validated; often fake HTTP 400). Drop dead/slow
+(> max_ms). Never invents secrets.
 """
 from __future__ import annotations
 
@@ -13,7 +14,6 @@ import hashlib
 import hmac
 import html
 import json
-import os
 import re
 import secrets as py_secrets
 import socket
@@ -88,7 +88,7 @@ def normalize_secret(secret: str) -> str:
 
 
 def secret_key_and_domain(secret: str) -> tuple[bytes, str | None] | None:
-    """Return (16-byte key, domain-or-None) for ee/dd hex secrets."""
+    """Return (16-byte key, domain-or-None) for Fake-TLS ``ee`` secrets only."""
     s = secret.strip()
     low = s.lower()
     raw: bytes | None = None
@@ -109,12 +109,11 @@ def secret_key_and_domain(secret: str) -> tuple[bytes, str | None] | None:
             return None
     if not raw or len(raw) < 17:
         return None
-    if raw[0] not in (0xEE, 0xDD):
+    # ee Fake-TLS only — reject dd (and plain) so they never enter the bag.
+    if raw[0] != 0xEE:
         return None
     key = raw[1:17]
-    domain = None
-    if raw[0] == 0xEE and len(raw) > 17:
-        domain = raw[17:].split(b"\x00", 1)[0].decode("ascii", errors="ignore").strip() or None
+    domain = raw[17:].split(b"\x00", 1)[0].decode("ascii", errors="ignore").strip() or None
     return key, domain
 
 
@@ -142,7 +141,7 @@ def add_proxy(
         return
     if any(c.isspace() for c in host) or "/" in host:
         return
-    # Only keep secrets we can protocol-verify (ee / dd).
+    # Only keep Fake-TLS ee secrets we can HMAC-verify.
     if secret_key_and_domain(secret) is None:
         return
     key = (host, port_i, secret)
@@ -360,53 +359,6 @@ def probe_ee_faketls(host: str, port: int, secret: str, timeout: float) -> bool:
             pass
 
 
-def probe_dd_handshake(host: str, port: int, secret: str, timeout: float) -> bool:
-    """dd/secure MTProxy: AES-CTR 64-byte init; accept encrypted reply (beyond TCP)."""
-    try:
-        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-    except ImportError:
-        return False
-    parsed = secret_key_and_domain(secret)
-    if not parsed:
-        return False
-    secret_key, _domain = parsed
-
-    rnd = None
-    for _ in range(32):
-        cand = bytearray(os.urandom(64))
-        if cand[0] in (0x00, 0xEF, 0xEE, 0xDD):
-            continue
-        cand[56:60] = b"\xee\xee\xee\xee"  # intermediate
-        rnd = cand
-        break
-    if rnd is None:
-        return False
-
-    enc_mat = hashlib.sha256(bytes(rnd[8:40]) + secret_key).digest()
-    dec_mat = hashlib.sha256(bytes(rnd[40:56] + rnd[56:64] + rnd[0:8]) + secret_key).digest()
-    enc = Cipher(algorithms.AES(enc_mat[:16]), modes.CTR(enc_mat[16:])).encryptor()
-    encrypted = bytes(rnd[:8]) + enc.update(bytes(rnd[8:])) + enc.finalize()
-
-    sock = socket.create_connection((host, port), timeout=timeout)
-    try:
-        sock.settimeout(timeout)
-        sock.sendall(encrypted)
-        reply = _recv_exact(sock, 64)
-        if reply is None or len(reply) < 64:
-            return False
-        dec = Cipher(algorithms.AES(dec_mat[:16]), modes.CTR(dec_mat[16:])).decryptor()
-        plain = dec.update(reply) + dec.finalize()
-        # Intermediate framing starts with 0xee after successful crypto setup.
-        return len(plain) >= 4
-    except OSError:
-        return False
-    finally:
-        try:
-            sock.close()
-        except OSError:
-            pass
-
-
 def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
     host = entry["host"]
     port = int(entry["port"])
@@ -414,14 +366,9 @@ def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
     timeout = max_ms / 1000.0
     start = time.monotonic()
     try:
-        low = secret.lower()
-        if low.startswith("ee"):
-            ok = probe_ee_faketls(host, port, secret, timeout)
-        elif low.startswith("dd"):
-            ok = probe_dd_handshake(host, port, secret, timeout)
-        else:
+        if not str(secret).lower().startswith("ee"):
             return None
-        if not ok:
+        if not probe_ee_faketls(host, port, secret, timeout):
             return None
     except OSError:
         return None
@@ -432,12 +379,8 @@ def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
 
 
 def rank(live: list[tuple[dict, float]], limit: int) -> list[dict]:
-    def key(item: tuple[dict, float]) -> tuple[int, float]:
-        entry, ms = item
-        ee = 0 if str(entry["secret"]).lower().startswith("ee") else 1
-        return ee, ms
-
-    live.sort(key=key)
+    # All candidates are ee; rank by RTT only.
+    live.sort(key=lambda item: item[1])
     out: list[dict] = []
     seen: set[tuple[str, int]] = set()
     for entry, _ms in live:

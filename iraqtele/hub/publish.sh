@@ -28,13 +28,18 @@ ok = False
 if "card" in data or "iraqtele_cards" in data:
     ok = True
 screens = data.get("screens")
-if isinstance(screens, dict) and screens:
-    ok = True
-elif isinstance(screens, list) and screens:
-    ok = True
+if screens is not None:
+    if isinstance(screens, list):
+        raise SystemExit(
+            f"{path}: 'screens' must be a JSON object map (id → screen), not an array"
+        )
+    if not isinstance(screens, dict):
+        raise SystemExit(f"{path}: 'screens' must be a JSON object map")
+    if screens:
+        ok = True
 if not ok:
     raise SystemExit(
-        f"{path}: need top-level 'card', 'iraqtele_cards', or non-empty 'screens'"
+        f"{path}: need top-level 'card', 'iraqtele_cards', or non-empty 'screens' object map"
     )
 PY
 
