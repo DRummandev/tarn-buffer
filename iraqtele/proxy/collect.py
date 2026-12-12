@@ -2,8 +2,9 @@
 """Scrape public MTProto proxies, probe concurrently, emit ultra-clean JSON.
 
 Output shape: [{"host": "...", "port": 443, "secret": "ee..."}, ...]
-Merges prior iraqtele-proxies list + scraped sources; prefer ee; drop dead/slow
-(> max_ms). Fake-TLS / MTProto handshake verify — never invents secrets.
+Merges prior iraqtele-proxies list + scraped sources; Fake-TLS ``ee`` only
+(drop ``dd`` — plain/init never validated; often fake HTTP 400). Drop dead/slow
+(> max_ms). Never invents secrets.
 """
 from __future__ import annotations
 
@@ -13,7 +14,6 @@ import hashlib
 import hmac
 import html
 import json
-import os
 import re
 import secrets as py_secrets
 import socket
@@ -88,7 +88,7 @@ def normalize_secret(secret: str) -> str:
 
 
 def secret_key_and_domain(secret: str) -> tuple[bytes, str | None] | None:
-    """Return (16-byte key, domain-or-None) for ee/dd hex secrets."""
+    """Return (16-byte key, domain-or-None) for Fake-TLS ``ee`` secrets only."""
     s = secret.strip()
     low = s.lower()
     raw: bytes | None = None
@@ -109,12 +109,11 @@ def secret_key_and_domain(secret: str) -> tuple[bytes, str | None] | None:
             return None
     if not raw or len(raw) < 17:
         return None
-    if raw[0] not in (0xEE, 0xDD):
+    # ee Fake-TLS only — reject dd (and plain) so they never enter the bag.
+    if raw[0] != 0xEE:
         return None
     key = raw[1:17]
-    domain = None
-    if raw[0] == 0xEE and len(raw) > 17:
-        domain = raw[17:].split(b"\x00", 1)[0].decode("ascii", errors="ignore").strip() or None
+    domain = raw[17:].split(b"\x00", 1)[0].decode("ascii", errors="ignore").strip() or None
     return key, domain
 
 
@@ -142,7 +141,7 @@ def add_proxy(
         return
     if any(c.isspace() for c in host) or "/" in host:
         return
-    # Only keep secrets we can protocol-verify (ee / dd).
+    # Only keep Fake-TLS ee secrets we can HMAC-verify.
     if secret_key_and_domain(secret) is None:
         return
     key = (host, port_i, secret)
@@ -360,114 +359,6 @@ def probe_ee_faketls(host: str, port: int, secret: str, timeout: float) -> bool:
             pass
 
 
-# Reserved first-4 / first-1 values from core.telegram.org/mtproto/mtproto-transports
-_DD_RESERVED_FIRST4 = {
-    b"HEAD",  # 0x44414548
-    b"POST",  # 0x54534f50
-    b"GET ",  # 0x20544547
-    b"OPTI",  # 0x4954504f
-    b"\x02\x01\x03\x16",
-    b"\xdd\xdd\xdd\xdd",
-    b"\xee\xee\xee\xee",
-}
-_DD_PROTO_PADDED = b"\xdd\xdd\xdd\xdd"
-
-
-def _build_dd_init(secret_key: bytes, dc_id: int = 2) -> tuple[bytes, bytes, bytes, bytes, bytes] | None:
-    """Build obfuscated padded-intermediate init per Telegram transport obfuscation.
-
-    Returns (final_init_64, encrypt_key, encrypt_iv, decrypt_key, decrypt_iv).
-    """
-    dc = struct.pack("<h", int(dc_id))
-    for _ in range(64):
-        cand = bytearray(os.urandom(64))
-        cand[56:60] = _DD_PROTO_PADDED
-        cand[60:62] = dc
-        # cand[62:64] stays random
-        if cand[0] == 0xEF:
-            continue
-        if bytes(cand[0:4]) in _DD_RESERVED_FIRST4:
-            continue
-        if cand[4:8] == b"\x00\x00\x00\x00":
-            continue
-        init = bytes(cand)
-        break
-    else:
-        return None
-
-    init_rev = init[::-1]
-    encrypt_key = hashlib.sha256(init[8:40] + secret_key).digest()
-    encrypt_iv = init[40:56]
-    decrypt_key = hashlib.sha256(init_rev[8:40] + secret_key).digest()
-    decrypt_iv = init_rev[40:56]
-
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-
-    # AES-256-CTR over the full init; send plaintext[:56] || encrypted[56:64]
-    encryptor = Cipher(algorithms.AES(encrypt_key), modes.CTR(encrypt_iv)).encryptor()
-    encrypted_init = encryptor.update(init) + encryptor.finalize()
-    final_init = init[:56] + encrypted_init[56:64]
-    return final_init, encrypt_key, encrypt_iv, decrypt_key, decrypt_iv
-
-
-def probe_dd_handshake(host: str, port: int, secret: str, timeout: float) -> bool:
-    """dd/secure MTProxy: proper obfuscated padded-intermediate handshake (spec).
-
-    Per https://core.telegram.org/mtproto/mtproto-transports — transport obfuscation
-    with secret-mixed AES-256-CTR keys, protocol tag 0xdddddddd at offset 56, DC at 60.
-    Success = proxy accepts init and returns a full 64-byte server handshake that
-    decrypts under the derived key (wrong secret → no/partial reply or RST).
-    """
-    try:
-        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-    except ImportError:
-        return False
-    parsed = secret_key_and_domain(secret)
-    if not parsed:
-        return False
-    secret_key, _domain = parsed
-    built = _build_dd_init(secret_key, dc_id=2)
-    if built is None:
-        return False
-    final_init, _enc_key, _enc_iv, decrypt_key, decrypt_iv = built
-
-    sock = socket.create_connection((host, port), timeout=timeout)
-    try:
-        sock.settimeout(timeout)
-        sock.sendall(final_init)
-        reply = _recv_exact(sock, 64)
-        if reply is None or len(reply) != 64:
-            return False
-        # Advance decrypt CTR over the server's obfuscation handshake.
-        decryptor = Cipher(algorithms.AES(decrypt_key), modes.CTR(decrypt_iv)).decryptor()
-        plain = decryptor.update(reply) + decryptor.finalize()
-        if len(plain) != 64:
-            return False
-        # Wrong-secret / non-MTProxy peers often FIN immediately after junk.
-        # Timeout with no further bytes = idle but open → accept.
-        try:
-            sock.getpeername()
-        except OSError:
-            return False
-        try:
-            sock.settimeout(min(0.25, timeout))
-            peek = sock.recv(1, socket.MSG_PEEK)
-            if peek == b"":
-                return False
-        except socket.timeout:
-            pass
-        except OSError:
-            return False
-        return True
-    except OSError:
-        return False
-    finally:
-        try:
-            sock.close()
-        except OSError:
-            pass
-
-
 def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
     host = entry["host"]
     port = int(entry["port"])
@@ -475,14 +366,9 @@ def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
     timeout = max_ms / 1000.0
     start = time.monotonic()
     try:
-        low = secret.lower()
-        if low.startswith("ee"):
-            ok = probe_ee_faketls(host, port, secret, timeout)
-        elif low.startswith("dd"):
-            ok = probe_dd_handshake(host, port, secret, timeout)
-        else:
+        if not str(secret).lower().startswith("ee"):
             return None
-        if not ok:
+        if not probe_ee_faketls(host, port, secret, timeout):
             return None
     except OSError:
         return None
@@ -493,12 +379,8 @@ def probe(entry: dict, max_ms: int) -> tuple[dict, float] | None:
 
 
 def rank(live: list[tuple[dict, float]], limit: int) -> list[dict]:
-    def key(item: tuple[dict, float]) -> tuple[int, float]:
-        entry, ms = item
-        ee = 0 if str(entry["secret"]).lower().startswith("ee") else 1
-        return ee, ms
-
-    live.sort(key=key)
+    # All candidates are ee; rank by RTT only.
+    live.sort(key=lambda item: item[1])
     out: list[dict] = []
     seen: set[tuple[str, int]] = set()
     for entry, _ms in live:
