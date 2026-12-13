@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-13T12:17:46.059454+03:00",
-  "generated_at": "2026-12-13T12:17:46.059454+03:00",
-  "last_scrape_at": "2026-12-13T12:17:46.059454+03:00",
+  "fetchedAt": "2026-12-13T14:02:40.844677+03:00",
+  "generated_at": "2026-12-13T14:02:40.844677+03:00",
+  "last_scrape_at": "2026-12-13T14:02:40.844677+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168100.0,
   "bid": null,
@@ -87,8 +87,8 @@
       "posted_at": "2026-12-12T16:18:05+03:00",
       "post_id": "dollariraqi/6631",
       "post_url": "https://t.me/dollariraqi/6631",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -112,8 +112,8 @@
       "posted_at": "2026-12-13T08:06:11+03:00",
       "post_id": "49906",
       "post_url": "",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-13T08:06:11+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -190,14 +190,14 @@
       "tg_dollariraqi": {
         "value": 167750.0,
         "posted_at": "2026-12-12T16:18:05+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 168000.0,
         "posted_at": "2026-12-13T08:06:11+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "iraqsm": {
         "value": null,
@@ -243,8 +243,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-12T16:18:05+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00"
     },
     {
       "key": "sulaymaniyah",
@@ -257,8 +257,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-12T16:18:05+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00"
     },
     {
       "key": "duhok",
@@ -313,8 +313,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-12T16:18:05+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00"
     },
     {
       "key": "kirkuk",
@@ -327,8 +327,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-12T16:18:05+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00"
     },
     {
       "key": "mosul",
@@ -369,8 +369,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-12T16:18:05+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-12T16:18:05+03:00"
     }
   ]
 }
