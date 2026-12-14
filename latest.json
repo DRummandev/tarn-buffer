@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-14T13:32:40.455086+03:00",
-  "generated_at": "2026-12-14T13:32:40.455086+03:00",
-  "last_scrape_at": "2026-12-14T13:32:40.455086+03:00",
+  "fetchedAt": "2026-12-14T14:02:40.809467+03:00",
+  "generated_at": "2026-12-14T14:02:40.809467+03:00",
+  "last_scrape_at": "2026-12-14T14:02:40.809467+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168200.0,
   "bid": null,
@@ -89,8 +89,8 @@
       "posted_at": "2026-12-14T00:01:11+03:00",
       "post_id": "dollariraqi/6633",
       "post_url": "https://t.me/dollariraqi/6633",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -114,8 +114,8 @@
       "posted_at": "2026-12-14T06:06:15+03:00",
       "post_id": "49909",
       "post_url": "",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-14T06:06:15+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -150,18 +150,18 @@
       "source": "dinarlive_erbil",
       "sourceLabel": "DinarLive Erbil",
       "market": "أربيل",
-      "buy": 168.25,
-      "sell": 168.25,
-      "price": 168.25,
-      "perDollar": 1682.5,
-      "per100": 168250.0,
-      "display": "168.25",
-      "displayPer100": "168,250",
-      "updatedAt": "2026-12-14T10:30:51+03:00",
-      "value": 168250.0,
+      "buy": 168.35,
+      "sell": 168.35,
+      "price": 168.35,
+      "perDollar": 1683.5,
+      "per100": 168350.0,
+      "display": "168.35",
+      "displayPer100": "168,350",
+      "updatedAt": "2026-12-14T11:00:52+03:00",
+      "value": 168350.0,
       "bid": null,
       "ask": null,
-      "posted_at": "2026-12-14T10:30:51+03:00",
+      "posted_at": "2026-12-14T11:00:52+03:00",
       "post_id": "",
       "post_url": "",
       "stale": false,
@@ -192,14 +192,14 @@
       "tg_dollariraqi": {
         "value": 168000.0,
         "posted_at": "2026-12-14T00:01:11+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 168100.0,
         "posted_at": "2026-12-14T06:06:15+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "iraqsm": {
         "value": null,
@@ -273,8 +273,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     },
     {
       "key": "basra",
@@ -301,8 +301,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     },
     {
       "key": "karbala",
@@ -315,8 +315,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     },
     {
       "key": "kirkuk",
@@ -329,8 +329,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     },
     {
       "key": "mosul",
@@ -343,8 +343,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     },
     {
       "key": "babil",
@@ -385,8 +385,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-14T00:01:11+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T00:01:11+03:00"
     }
   ]
 }
