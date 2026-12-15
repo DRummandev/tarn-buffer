@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-15T10:02:40.294564+03:00",
-  "generated_at": "2026-12-15T10:02:40.294564+03:00",
-  "last_scrape_at": "2026-12-15T10:02:40.294564+03:00",
+  "fetchedAt": "2026-12-15T10:07:43.951071+03:00",
+  "generated_at": "2026-12-15T10:07:43.951071+03:00",
+  "last_scrape_at": "2026-12-15T10:07:43.951071+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168200.0,
   "bid": null,
@@ -371,8 +371,8 @@
       "source": "tg_kifah",
       "source_label": "بورصة الكفاح",
       "posted_at": "2026-12-14T11:36:26+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-14T11:36:26+03:00"
     },
     {
       "key": "shops_baghdad",
