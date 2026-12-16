@@ -4,7 +4,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-16T17:00:36+03:00"
+      "last_ok_post_time": "2026-12-16T17:30:37+03:00"
     },
     "info4iq": {
       "ok": true,
@@ -18,17 +18,17 @@
       "first_failure_at": null,
       "last_ok_post_time": "2026-12-14T12:27:39+03:00"
     },
-    "iraqsm": {
-      "ok": false,
-      "last_error_class": "http_403",
-      "first_failure_at": "2026-12-02T22:32:53.600567+03:00",
-      "last_ok_post_time": "2026-12-02T19:53:11+03:00"
-    },
     "tg_dollariraqi": {
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
       "last_ok_post_time": "2026-12-16T16:02:35+03:00"
+    },
+    "iraqsm": {
+      "ok": false,
+      "last_error_class": "http_403",
+      "first_failure_at": "2026-12-02T22:32:53.600567+03:00",
+      "last_ok_post_time": "2026-12-02T19:53:11+03:00"
     }
   },
   "primary_ok": false,
