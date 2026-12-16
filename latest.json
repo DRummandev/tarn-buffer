@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-16T13:32:42.153742+03:00",
-  "generated_at": "2026-12-16T13:32:42.153742+03:00",
-  "last_scrape_at": "2026-12-16T13:32:42.153742+03:00",
+  "fetchedAt": "2026-12-16T14:02:40.572956+03:00",
+  "generated_at": "2026-12-16T14:02:40.572956+03:00",
+  "last_scrape_at": "2026-12-16T14:02:40.572956+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168200.0,
   "bid": null,
@@ -14,12 +14,10 @@
   "source_post_id": "dollariraqi/6636",
   "source_post_url": "https://t.me/dollariraqi/6636",
   "posted_at": "2026-12-15T17:33:01+03:00",
-  "stale": false,
-  "stale_since": null,
-  "held_reason": "source_failover",
-  "warnings": [
-    "failover_because:tg_kifah=stale"
-  ],
+  "stale": true,
+  "stale_since": "2026-12-15T17:33:01+03:00",
+  "held_reason": "all_stale",
+  "warnings": [],
   "latest": {
     "source": "tg_dollariraqi",
     "sourceLabel": "الدولار العراقي",
@@ -38,13 +36,11 @@
     "posted_at": "2026-12-15T17:33:01+03:00",
     "post_id": "dollariraqi/6636",
     "post_url": "https://t.me/dollariraqi/6636",
-    "stale": false,
-    "stale_since": null,
+    "stale": true,
+    "stale_since": "2026-12-15T17:33:01+03:00",
     "fetch_ok": true,
     "error_class": null,
-    "warnings": [
-      "failover_because:tg_kifah=stale"
-    ],
+    "warnings": [],
     "credit": null
   },
   "sources": {
@@ -93,8 +89,8 @@
       "posted_at": "2026-12-15T17:33:01+03:00",
       "post_id": "dollariraqi/6636",
       "post_url": "https://t.me/dollariraqi/6636",
-      "stale": false,
-      "stale_since": null,
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00",
       "fetch_ok": true,
       "error_class": null,
       "warnings": [],
@@ -163,11 +159,11 @@
       "per100": 168350.0,
       "display": "168.35",
       "displayPer100": "168,350",
-      "updatedAt": "2026-12-16T10:30:23+03:00",
+      "updatedAt": "2026-12-16T11:00:24+03:00",
       "value": 168350.0,
       "bid": null,
       "ask": null,
-      "posted_at": "2026-12-16T10:30:23+03:00",
+      "posted_at": "2026-12-16T11:00:24+03:00",
       "post_id": "",
       "post_url": "",
       "stale": false,
@@ -181,7 +177,7 @@
     }
   },
   "selector": {
-    "mode": "failover",
+    "mode": "hold",
     "order": [
       "tg_kifah",
       "tg_dollariraqi",
@@ -198,8 +194,8 @@
       "tg_dollariraqi": {
         "value": 168200.0,
         "posted_at": "2026-12-15T17:33:01+03:00",
-        "valid": true,
-        "why_not": null
+        "valid": false,
+        "why_not": "stale"
       },
       "info4iq": {
         "value": 168275.0,
@@ -248,9 +244,9 @@
       "value": 168350.0,
       "bid": null,
       "ask": null,
-      "source": "tg_dollariraqi",
-      "source_label": "الدولار العراقي",
-      "posted_at": "2026-12-15T17:33:01+03:00",
+      "source": "dinarlive_erbil",
+      "source_label": "DinarLive Erbil",
+      "posted_at": "2026-12-16T11:00:24+03:00",
       "stale": false,
       "stale_since": null
     },
@@ -265,8 +261,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "duhok",
@@ -279,8 +275,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "basra",
@@ -293,8 +289,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "najaf",
@@ -307,8 +303,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "karbala",
@@ -321,8 +317,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "kirkuk",
@@ -335,8 +331,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "mosul",
@@ -349,8 +345,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     },
     {
       "key": "babil",
@@ -391,8 +387,8 @@
       "source": "tg_dollariraqi",
       "source_label": "الدولار العراقي",
       "posted_at": "2026-12-15T17:33:01+03:00",
-      "stale": false,
-      "stale_since": null
+      "stale": true,
+      "stale_since": "2026-12-15T17:33:01+03:00"
     }
   ]
 }
