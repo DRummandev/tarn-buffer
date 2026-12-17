@@ -22,7 +22,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-16T16:02:35+03:00"
+      "last_ok_post_time": "2026-12-17T23:11:36+03:00"
     },
     "iraqsm": {
       "ok": false,
@@ -32,8 +32,8 @@
     }
   },
   "primary_ok": false,
-  "selector_has_candidate": false,
-  "selector_no_candidate_since": "2026-12-17T14:02:40.663882+03:00",
+  "selector_has_candidate": true,
+  "selector_no_candidate_since": null,
   "parser_drift": {
     "active": true,
     "since": "2026-12-17T21:32:40.861120+03:00",
