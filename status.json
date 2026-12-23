@@ -1,16 +1,16 @@
 {
   "sources": {
-    "dinarlive_erbil": {
-      "ok": true,
-      "last_error_class": null,
-      "first_failure_at": null,
-      "last_ok_post_time": "2026-12-23T17:30:01+03:00"
-    },
     "info4iq": {
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
       "last_ok_post_time": "2026-12-23T08:10:34+03:00"
+    },
+    "dinarlive_erbil": {
+      "ok": true,
+      "last_error_class": null,
+      "first_failure_at": null,
+      "last_ok_post_time": "2026-12-23T18:00:02+03:00"
     },
     "tg_kifah": {
       "ok": true,
