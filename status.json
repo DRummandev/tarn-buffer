@@ -1,5 +1,11 @@
 {
   "sources": {
+    "dinarlive_erbil": {
+      "ok": true,
+      "last_error_class": null,
+      "first_failure_at": null,
+      "last_ok_post_time": "2026-12-24T11:30:38+03:00"
+    },
     "info4iq": {
       "ok": true,
       "last_error_class": null,
@@ -18,12 +24,6 @@
       "first_failure_at": null,
       "last_ok_post_time": "2026-12-23T18:14:39+03:00"
     },
-    "dinarlive_erbil": {
-      "ok": true,
-      "last_error_class": null,
-      "first_failure_at": null,
-      "last_ok_post_time": "2026-12-24T11:00:37+03:00"
-    },
     "iraqsm": {
       "ok": false,
       "last_error_class": "http_403",
@@ -32,8 +32,8 @@
     }
   },
   "primary_ok": false,
-  "selector_has_candidate": true,
-  "selector_no_candidate_since": null,
+  "selector_has_candidate": false,
+  "selector_no_candidate_since": "2026-12-24T14:32:45.003477+03:00",
   "parser_drift": {
     "active": false,
     "since": null,
