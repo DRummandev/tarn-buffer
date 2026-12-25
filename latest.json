@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-25T08:33:03.260809+03:00",
-  "generated_at": "2026-12-25T08:33:03.260809+03:00",
-  "last_scrape_at": "2026-12-25T08:33:03.260809+03:00",
+  "fetchedAt": "2026-12-25T14:37:43.283772+03:00",
+  "generated_at": "2026-12-25T14:37:43.283772+03:00",
+  "last_scrape_at": "2026-12-25T14:37:43.283772+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168250.0,
   "bid": 168200.0,
@@ -140,7 +140,7 @@
       "stale": false,
       "stale_since": null,
       "fetch_ok": false,
-      "error_class": "http_403",
+      "error_class": "http_502",
       "warnings": [],
       "credit": "Data: IQWealth (iraqsm.com)"
     },
@@ -203,7 +203,7 @@
         "value": null,
         "posted_at": null,
         "valid": false,
-        "why_not": "http_403"
+        "why_not": "http_502"
       }
     }
   },
