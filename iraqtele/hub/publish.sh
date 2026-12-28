@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish iraqtele hub layout to tarn-buffer and print Firebase RC values.
+# Publish iraqtele hub layout (iraqtele_hub_native_v1) to tarn-buffer and print Firebase RC values.
 # Usage: ./iraqtele/hub/publish.sh [--dry-run]
 set -euo pipefail
 
@@ -18,29 +18,30 @@ command -v python3 >/dev/null || die "python3 required"
 [[ -f "$VERSION_FILE" ]] || die "missing $VERSION_FILE"
 
 python3 - "$LAYOUT" <<'PY'
-import json, sys
+import json, sys, urllib.parse
 path = sys.argv[1]
 with open(path, encoding="utf-8") as f:
     data = json.load(f)
 if not isinstance(data, dict):
     raise SystemExit(f"{path}: top-level object required")
-ok = False
-if "card" in data or "iraqtele_cards" in data:
-    ok = True
-screens = data.get("screens")
-if screens is not None:
-    if isinstance(screens, list):
-        raise SystemExit(
-            f"{path}: 'screens' must be a JSON object map (id → screen), not an array"
-        )
-    if not isinstance(screens, dict):
-        raise SystemExit(f"{path}: 'screens' must be a JSON object map")
-    if screens:
-        ok = True
-if not ok:
-    raise SystemExit(
-        f"{path}: need top-level 'card', 'iraqtele_cards', or non-empty 'screens' object map"
-    )
+if data.get("schema") != "iraqtele_hub_native_v1":
+    raise SystemExit(f"{path}: schema must be 'iraqtele_hub_native_v1'")
+cards = data.get("cards")
+if not isinstance(cards, list) or not (1 <= len(cards) <= 40):
+    raise SystemExit(f"{path}: 'cards' must be a list with 1..40 items")
+for i, c in enumerate(cards):
+    if not isinstance(c, dict) or not str(c.get("title", "")).strip():
+        raise SystemExit(f"{path}: card[{i}] missing non-empty title")
+    action = c.get("action", "open_url")
+    if action == "pomodoro":
+        continue
+    if action != "open_url":
+        raise SystemExit(f"{path}: card[{i}] unsupported action {action!r}")
+    url = str(c.get("url", "")).strip()
+    u = urllib.parse.urlparse(url)
+    if u.scheme != "https" or not u.hostname or u.username or u.password:
+        raise SystemExit(f"{path}: card[{i}] invalid https url {url!r}")
+print(f"OK: {len(cards)} valid native v1 cards")
 PY
 
 VER="$(python3 -c "import json; print(int(json.load(open('$VERSION_FILE'))['version']))")"
@@ -54,7 +55,7 @@ else
   cd "$ROOT"
   git add iraqtele/hub/layout.json iraqtele/hub/version.json
   if git diff --cached --quiet; then
-    die "nothing to publish (layout/version unchanged after bump?)"
+    die "nothing to publish (layout/version unchanged)"
   fi
   git commit -m "iraqtele hub: publish layout v${NEW}"
   git push origin HEAD
@@ -72,6 +73,4 @@ Hub publish ready
   layout  (iraqtele_hub_layout_url):
     ${RAW}
     ${CDN}
-
-Set both RC keys, then cold-start the app (or bump version again after the next layout edit).
 EOF
