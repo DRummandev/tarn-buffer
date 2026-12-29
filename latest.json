@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-29T06:57:55.155337+03:00",
-  "generated_at": "2026-12-29T06:57:55.155337+03:00",
-  "last_scrape_at": "2026-12-29T06:57:55.155337+03:00",
+  "fetchedAt": "2026-12-29T07:03:18.048624+03:00",
+  "generated_at": "2026-12-29T07:03:18.048624+03:00",
+  "last_scrape_at": "2026-12-29T07:03:18.048624+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168350.0,
   "bid": null,
@@ -116,8 +116,8 @@
       "post_url": "",
       "stale": true,
       "stale_since": "2026-12-28T09:57:47+03:00",
-      "fetch_ok": false,
-      "error_class": "timeout",
+      "fetch_ok": true,
+      "error_class": null,
       "warnings": [],
       "credit": null
     },
@@ -157,11 +157,11 @@
       "per100": 168750.0,
       "display": "168.75",
       "displayPer100": "168,750",
-      "updatedAt": "2026-12-29T03:30:41+03:00",
+      "updatedAt": "2026-12-29T04:00:41+03:00",
       "value": 168750.0,
       "bid": null,
       "ask": null,
-      "posted_at": "2026-12-29T03:30:41+03:00",
+      "posted_at": "2026-12-29T04:00:41+03:00",
       "post_id": "",
       "post_url": "",
       "stale": false,
@@ -196,10 +196,10 @@
         "why_not": "stale"
       },
       "info4iq": {
-        "value": null,
-        "posted_at": null,
+        "value": 168325.0,
+        "posted_at": "2026-12-28T09:57:47+03:00",
         "valid": false,
-        "why_not": "timeout"
+        "why_not": "stale"
       },
       "iraqsm": {
         "value": null,
@@ -244,7 +244,7 @@
       "ask": null,
       "source": "dinarlive_erbil",
       "source_label": "DinarLive Erbil",
-      "posted_at": "2026-12-29T03:30:41+03:00",
+      "posted_at": "2026-12-29T04:00:41+03:00",
       "stale": false,
       "stale_since": null
     },
