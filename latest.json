@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-29T20:02:45.471608+03:00",
-  "generated_at": "2026-12-29T20:02:45.471608+03:00",
-  "last_scrape_at": "2026-12-29T20:02:45.471608+03:00",
+  "fetchedAt": "2026-12-29T20:12:43.054172+03:00",
+  "generated_at": "2026-12-29T20:12:43.054172+03:00",
+  "last_scrape_at": "2026-12-29T20:12:43.054172+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168375.0,
   "bid": 168300.0,
@@ -298,11 +298,11 @@
       "value": 168450.0,
       "bid": null,
       "ask": null,
-      "source": "tg_dollariraqi",
-      "source_label": "الدولار العراقي",
-      "posted_at": "2026-12-28T10:33:43+03:00",
-      "stale": true,
-      "stale_since": "2026-12-28T10:33:43+03:00"
+      "source": "tg_kifah",
+      "source_label": "بورصة الكفاح",
+      "posted_at": "2026-12-29T20:11:15+03:00",
+      "stale": false,
+      "stale_since": null
     },
     {
       "key": "karbala",
@@ -312,11 +312,11 @@
       "value": 168450.0,
       "bid": null,
       "ask": null,
-      "source": "tg_dollariraqi",
-      "source_label": "الدولار العراقي",
-      "posted_at": "2026-12-28T10:33:43+03:00",
-      "stale": true,
-      "stale_since": "2026-12-28T10:33:43+03:00"
+      "source": "tg_kifah",
+      "source_label": "بورصة الكفاح",
+      "posted_at": "2026-12-29T20:11:55+03:00",
+      "stale": false,
+      "stale_since": null
     },
     {
       "key": "kirkuk",
