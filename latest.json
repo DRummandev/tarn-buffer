@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2026-12-31T01:43:04.128671+03:00",
-  "generated_at": "2026-12-31T01:43:04.128671+03:00",
-  "last_scrape_at": "2026-12-31T01:43:04.128671+03:00",
+  "fetchedAt": "2026-12-31T01:47:45.427358+03:00",
+  "generated_at": "2026-12-31T01:47:45.427358+03:00",
+  "last_scrape_at": "2026-12-31T01:47:45.427358+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168400.0,
   "bid": null,
@@ -18,7 +18,7 @@
   "stale_since": null,
   "held_reason": "source_failover",
   "warnings": [
-    "failover_because:tg_kifah=http_502"
+    "failover_because:tg_kifah=stale"
   ],
   "latest": {
     "source": "tg_dollariraqi",
@@ -43,7 +43,7 @@
     "fetch_ok": true,
     "error_class": null,
     "warnings": [
-      "failover_because:tg_kifah=http_502"
+      "failover_because:tg_kifah=stale"
     ],
     "credit": null
   },
@@ -68,8 +68,8 @@
       "post_url": "https://t.me/borsat_alkfah/30788",
       "stale": true,
       "stale_since": "2026-12-26T11:31:03+03:00",
-      "fetch_ok": false,
-      "error_class": "http_502",
+      "fetch_ok": true,
+      "error_class": null,
       "warnings": [
         "two_numbers_assumed_bid_ask"
       ],
@@ -190,10 +190,10 @@
     ],
     "candidates": {
       "tg_kifah": {
-        "value": null,
-        "posted_at": null,
+        "value": 168925.0,
+        "posted_at": "2026-12-26T11:31:03+03:00",
         "valid": false,
-        "why_not": "http_502"
+        "why_not": "stale"
       },
       "tg_dollariraqi": {
         "value": 168400.0,
