@@ -4,7 +4,13 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-30T01:30:34+03:00"
+      "last_ok_post_time": "2026-12-30T02:00:35+03:00"
+    },
+    "info4iq": {
+      "ok": true,
+      "last_error_class": null,
+      "first_failure_at": null,
+      "last_ok_post_time": "2026-12-29T09:40:55+03:00"
     },
     "tg_kifah": {
       "ok": true,
@@ -23,12 +29,6 @@
       "last_error_class": "http_403",
       "first_failure_at": "2026-12-02T22:32:53.600567+03:00",
       "last_ok_post_time": "2026-12-02T19:53:11+03:00"
-    },
-    "info4iq": {
-      "ok": true,
-      "last_error_class": null,
-      "first_failure_at": null,
-      "last_ok_post_time": "2026-12-29T09:40:55+03:00"
     }
   },
   "primary_ok": false,
