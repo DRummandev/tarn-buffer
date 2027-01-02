@@ -16,7 +16,7 @@
       "ok": true,
       "last_error_class": null,
       "first_failure_at": null,
-      "last_ok_post_time": "2026-12-26T11:31:03+03:00"
+      "last_ok_post_time": "2027-01-02T11:41:36+03:00"
     },
     "tg_dollariraqi": {
       "ok": true,
@@ -31,13 +31,13 @@
       "last_ok_post_time": "2026-12-02T19:53:11+03:00"
     }
   },
-  "primary_ok": false,
-  "selector_has_candidate": false,
-  "selector_no_candidate_since": "2027-01-02T10:27:40.260301+03:00",
+  "primary_ok": true,
+  "selector_has_candidate": true,
+  "selector_no_candidate_since": null,
   "parser_drift": {
-    "active": true,
-    "since": "2027-01-02T11:38:02.783513+03:00",
-    "ok_kifah_rows": 0,
+    "active": false,
+    "since": null,
+    "ok_kifah_rows": 1,
     "rate_looking": true,
     "http_ok": true
   },
