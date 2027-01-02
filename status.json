@@ -35,9 +35,9 @@
   "selector_has_candidate": false,
   "selector_no_candidate_since": "2027-01-02T10:27:40.260301+03:00",
   "parser_drift": {
-    "active": false,
-    "since": null,
-    "ok_kifah_rows": 1,
+    "active": true,
+    "since": "2027-01-02T11:38:02.783513+03:00",
+    "ok_kifah_rows": 0,
     "rate_looking": true,
     "http_ok": true
   },

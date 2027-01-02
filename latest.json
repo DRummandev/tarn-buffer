@@ -2,9 +2,9 @@
   "ok": true,
   "app": "شكد سعر الدولار؟",
   "schema": 2,
-  "fetchedAt": "2027-01-02T11:07:41.781872+03:00",
-  "generated_at": "2027-01-02T11:07:41.781872+03:00",
-  "last_scrape_at": "2027-01-02T11:07:41.781872+03:00",
+  "fetchedAt": "2027-01-02T11:38:02.783513+03:00",
+  "generated_at": "2027-01-02T11:38:02.783513+03:00",
+  "last_scrape_at": "2027-01-02T11:38:02.783513+03:00",
   "unit": "IQD_per_100_USD",
   "value": 168500.0,
   "bid": null,
@@ -64,8 +64,8 @@
       "post_url": "https://t.me/borsat_alkfah/30788",
       "stale": true,
       "stale_since": "2026-12-26T11:31:03+03:00",
-      "fetch_ok": true,
-      "error_class": null,
+      "fetch_ok": false,
+      "error_class": "fetch_error",
       "warnings": [
         "two_numbers_assumed_bid_ask"
       ],
@@ -184,10 +184,10 @@
     ],
     "candidates": {
       "tg_kifah": {
-        "value": 168925.0,
-        "posted_at": "2026-12-26T11:31:03+03:00",
+        "value": null,
+        "posted_at": null,
         "valid": false,
-        "why_not": "stale"
+        "why_not": "no_kifah_row"
       },
       "tg_dollariraqi": {
         "value": 168500.0,
@@ -309,12 +309,12 @@
       "title_ar": "كربلاء",
       "location": "Karbala",
       "kind": "bursa",
-      "value": 169100.0,
+      "value": 169350.0,
       "bid": null,
       "ask": null,
       "source": "tg_kifah",
       "source_label": "بورصة الكفاح",
-      "posted_at": "2027-01-02T10:30:26+03:00",
+      "posted_at": "2027-01-02T11:35:27+03:00",
       "stale": false,
       "stale_since": null
     },
